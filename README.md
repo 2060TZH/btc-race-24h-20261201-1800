@@ -12,11 +12,13 @@ paper money. Long only, at most one open position.
 
 ## Strategy
 
-Dip-bounce mean reversion, written from scratch: the bot arms when the price
-pulls back from its recent high, enters on a small recovery with positive
-short-term momentum, and exits on a take-profit, a trailing stop, a hard stop,
-or a stale-position timeout. All arithmetic is integer, all decisions are
-deterministic (seeded from the hello message, never the wall clock).
+Breakout-ride, written from scratch: the bot buys a close above the highest
+close of the last hour and rides it with a 1% trailing stop, tightened to
+0.5% while the position is under water, plus a distant 2% hard stop. It
+trades rarely on purpose — one-minute noise is about 7 bps while a full-size
+round trip costs roughly 30 bps, so only a real move is worth catching. All
+arithmetic is integer, all decisions are deterministic (seeded from the hello
+message, never the wall clock).
 
 ## Run
 
